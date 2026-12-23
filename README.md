@@ -40,3 +40,7 @@ git -C ~/Documents/pixel-skills pull
 - `ego-browser` 스킬과 ego lite 앱(별도 설치): `marketing`의 게시 준비, `pixel-director`의 웹 이미지 생성
 
 문서에 나오는 `~/Documents/lampwick`, `~/Documents/cat-cafe` 같은 경로는 적용 사례이며, 이 저장소에는 들어 있지 않습니다.
+
+## 라이선스
+
+[MIT](LICENSE). 저작권 표시와 라이선스 문구를 남기면 누구나 쓰고, 고치고, 다시 배포할 수 있습니다.
