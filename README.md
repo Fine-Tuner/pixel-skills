@@ -13,12 +13,10 @@
 
 `agents/pixel-qa-reviewer.md`는 `pixel-director`가 제3자 검수에 쓰는 에이전트입니다.
 
-## 다른 PC에 설치 (macOS, Linux)
-
-비공개 저장소이므로 먼저 `gh auth login`으로 로그인합니다.
+## 설치 (macOS, Linux)
 
 ```bash
-gh repo clone Fine-Tuner/pixel-skills ~/Documents/pixel-skills
+git clone https://github.com/Fine-Tuner/pixel-skills.git ~/Documents/pixel-skills
 ~/Documents/pixel-skills/install.sh
 python3 -m pip install -r ~/Documents/pixel-skills/requirements.txt
 ```
