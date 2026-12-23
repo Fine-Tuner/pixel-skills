@@ -1,0 +1,146 @@
+{
+ "schema": "progression-pacing.v1",
+ "game": "예시 카페",
+ "currency": "coin",
+ "horizon_min": 120,
+ "assumptions": [
+  "손님은 쉬지 않고 온다",
+  "오프라인 수입은 넣지 않았다"
+ ],
+ "vars": {
+  "BASE_PRICE": 2.0,
+  "SPAWN": 6.0
+ },
+ "stats": {
+  "price": "BASE_PRICE * (1 + 0.5*lv('recipe')) * (1 + total('menu', 'bonus'))",
+  "visitors": "(1 + lv('ad')*0.5) / SPAWN",
+  "income": "price * min(visitors, 2*lv('table')/10)"
+ },
+ "watch": [
+  "income",
+  "visitors"
+ ],
+ "queues": {
+  "research": "1"
+ },
+ "templates": {
+  "res": {
+   "queue": "research",
+   "time": "8 * (cost/20)**0.5",
+   "tags": [
+    "research"
+   ]
+  }
+ },
+ "start": {
+  "money": 0,
+  "levels": {
+   "table": 1
+  }
+ },
+ "items": [
+  {
+   "id": "table",
+   "name": "테이블",
+   "tags": [
+    "seat"
+   ],
+   "max": 8,
+   "fields": {
+    "base": 15
+   },
+   "cost": "floor(base*1.6**(level-1))",
+   "visible": true
+  },
+  {
+   "id": "ad",
+   "name": "광고",
+   "max": 5,
+   "fields": {
+    "base": 40
+   },
+   "cost": "floor(base*2.2**level)"
+  },
+  {
+   "id": "recipe",
+   "name": "레시피 연구",
+   "use": "res",
+   "max": 5,
+   "fields": {
+    "base": 60
+   },
+   "cost": "floor(base*3**level)"
+  },
+  {
+   "id": "cake",
+   "name": "케이크",
+   "tags": [
+    "menu"
+   ],
+   "fields": {
+    "bonus": 0.3
+   },
+   "cost": 300,
+   "visible": true
+  },
+  {
+   "id": "pie",
+   "name": "파이",
+   "tags": [
+    "menu"
+   ],
+   "fields": {
+    "bonus": 0.3
+   },
+   "cost": 6000,
+   "visible": true
+  },
+  {
+   "id": "sign",
+   "name": "간판 색칠",
+   "max": 3,
+   "fields": {
+    "base": 50
+   },
+   "cost": "base*(level+1)",
+   "visible": false
+  }
+ ],
+ "ladders": {
+  "메뉴": [
+   "cake",
+   "pie"
+  ],
+  "광고": "ad"
+ },
+ "policies": {
+  "active": {
+   "type": "best_payoff",
+   "check_every": 15,
+   "why": "자주 들여다보고 가장 빨리 본전을 뽑는 것부터 산다"
+  },
+  "cheapest": {
+   "type": "cheapest",
+   "check_every": 30,
+   "why": "보이는 가장 싼 것부터 산다"
+  }
+ },
+ "targets": {
+  "gap_phases": [
+   {
+    "until_min": 30,
+    "max_gap_min": 2
+   },
+   {
+    "until_min": 120,
+    "max_gap_min": 8
+   }
+  ],
+  "first_felt_max_min": 1,
+  "max_gap_growth": 2.5,
+  "max_cost_ratio": 4,
+  "min_effect_pct": 5,
+  "max_unfelt_share": 0.25,
+  "min_felt_first_hour": 10
+ }
+}

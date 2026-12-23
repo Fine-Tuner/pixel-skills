@@ -1,0 +1,82 @@
+{
+  "schema": "game-balance.v1",
+  "game": "demo",
+  "notes": "모든 수치는 여기에만 둔다. 게임 코드는 이 파일을 읽어 쓴다. 고친 뒤에는 bal.py check.",
+  "player": {
+    "hp": 100,
+    "defense": 0,
+    "heal_between_stages": 1.0,
+    "level": {"base_xp": 40, "growth": 1.5, "max": 8, "per_level": {"hp": 6, "damage_mult": 0.04}}
+  },
+  "weapons": {
+    "sword": {"damage": 10, "cooldown": 0.5, "crit_chance": 0.1, "crit_mult": 2.0, "targets": 2, "reach": "melee", "cost": 0},
+    "bow": {"damage": 20, "cooldown": 0.65, "crit_chance": 0.2, "crit_mult": 2.0, "targets": 1, "reach": "ranged", "cost": 70},
+    "staff": {"damage": 11, "cooldown": 0.9, "crit_chance": 0.05, "crit_mult": 2.0, "targets": 4, "reach": "ranged", "cost": 130}
+  },
+  "enemies": {
+    "slime": {"hp": 18, "armor": 0, "damage": 5, "attack_interval": 1.4, "approach": 2.0, "gold": [2, 4], "xp": 4},
+    "bat": {"hp": 12, "armor": 0, "damage": 4, "attack_interval": 0.9, "approach": 1.0, "gold": [3, 5], "xp": 5},
+    "skeleton": {"hp": 40, "armor": 2, "damage": 10, "attack_interval": 1.5, "approach": 2.5, "gold": [6, 9], "xp": 10},
+    "golem": {"hp": 420, "armor": 4, "damage": 20, "attack_interval": 2.0, "approach": 3.0, "gold": [40, 60], "xp": 60}
+  },
+  "stages": [
+    {"id": "1", "clear_gold": 25, "waves": [
+        [{"enemy": "slime", "count": 5, "every": 1.8}],
+        [{"enemy": "slime", "count": 6, "every": 1.4}],
+        [{"enemy": "slime", "count": 4, "every": 1.0}, {"enemy": "bat", "count": 2, "every": 2.0}]
+      ]},
+    {"id": "2", "clear_gold": 30, "waves": [
+        [{"enemy": "slime", "count": 6, "every": 1.4}, {"enemy": "bat", "count": 4, "every": 1.8}],
+        [{"enemy": "bat", "count": 8, "every": 1.1}],
+        [{"enemy": "slime", "count": 8, "every": 1.0}]
+      ]},
+    {"id": "3", "clear_gold": 40, "waves": [
+        [{"enemy": "skeleton", "count": 2, "every": 3.0}, {"enemy": "slime", "count": 6, "every": 1.2}],
+        [{"enemy": "skeleton", "count": 3, "every": 2.5}, {"enemy": "bat", "count": 6, "every": 1.2}],
+        [{"enemy": "skeleton", "count": 4, "every": 2.0}]
+      ]},
+    {"id": "4", "clear_gold": 50, "waves": [
+        [{"enemy": "slime", "count": 10, "every": 0.7}, {"enemy": "bat", "count": 6, "every": 1.0}],
+        [{"enemy": "skeleton", "count": 3, "every": 2.0}, {"enemy": "slime", "count": 10, "every": 0.7}],
+        [{"enemy": "bat", "count": 12, "every": 0.6}, {"enemy": "skeleton", "count": 2, "every": 3.0}]
+      ]},
+    {"id": "5", "clear_gold": 120, "waves": [
+        [{"enemy": "skeleton", "count": 3, "every": 2.0}, {"enemy": "bat", "count": 4, "every": 1.0}],
+        [{"enemy": "skeleton", "count": 4, "every": 1.8}],
+        [{"enemy": "golem", "count": 1, "every": 1.0}, {"enemy": "bat", "count": 4, "every": 3.0}]
+      ]}
+  ],
+  "economy": {
+    "currency": "gold", "start": 0, "keep_on_death": 1.0, "buy_order": ["hp_up", "bow", "sharpen", "staff", "hp_up"],
+    "upgrades": {
+      "hp_up": {"stat": "player.hp", "op": "add", "value": 15, "base_cost": 30, "cost_growth": 1.5, "max_level": 4},
+      "sharpen": {"stat": "weapon.damage", "op": "mul", "value": 1.12, "base_cost": 40, "cost_growth": 1.6, "max_level": 3}
+    }
+  },
+  "profiles": {
+    "careless": {"accuracy": 0.7, "dodge": 0.25, "uptime": 0.75, "swing": 0.25},
+    "typical": {"accuracy": 0.8, "dodge": 0.4, "uptime": 0.85, "swing": 0.25},
+    "expert": {"accuracy": 0.92, "dodge": 0.6, "uptime": 0.95, "swing": 0.15}
+  },
+  "sim": {"seed": 1, "runs": 300, "on_death": "retry", "max_attempts": 6, "focus": "typical"},
+  "targets": [
+    {"metric": "ttk.sword.slime", "min": 0.8, "max": 1.6, "why": "잡몹은 기본 무기로 두세 번 휘두르면 잡힌다"},
+    {"metric": "ttk.*.slime", "max": 3.0, "why": "잡몹은 어떤 무기로도 3초 안에 잡힌다"},
+    {"metric": "ttk.bow.golem", "min": 15, "max": 30, "why": "보스는 단일 대상 무기로 15~30초"},
+    {"metric": "stage.*.clear_time", "max_ratio": 2.0, "why": "스테이지 길이가 두 배 넘게 차이 나지 않는다"},
+    {"metric": "stage.1.death_rate", "max": 0.05, "why": "첫 스테이지에서는 거의 안 죽는다"},
+    {"metric": "stage.1.death_rate", "profile": "careless", "max": 0.25, "why": "서툰 사람도 첫 스테이지는 대개 넘긴다"},
+    {"metric": "stage.*.death_rate", "shape": "rise", "max_step": 0.35, "dip": 0.05, "why": "난이도는 뒤로 갈수록 오르되 한 번에 벽이 되지 않는다"},
+    {"metric": "stage.5.death_rate", "min": 0.25, "max": 0.6, "why": "보스 스테이지는 두세 번 만에 깬다"},
+    {"metric": "stage.*.death_rate", "profile": "expert", "max": 0.25, "why": "잘하는 사람은 어디서든 대개 한 번에 깬다"},
+    {"metric": "run.clear_rate", "min": 0.95, "why": "보통 사람은 재시도하면 끝을 본다"},
+    {"metric": "run.clear_rate", "profile": "careless", "min": 0.6, "why": "서툰 사람도 절반 넘게 끝을 본다"},
+    {"metric": "run.deaths", "strong": "expert", "weak": "careless", "min_gap": 2, "why": "실력이 결과를 바꾼다"},
+    {"metric": "run.time", "min": 150, "max": 420, "why": "한 판은 2분 반에서 7분"},
+    {"metric": "economy.owned.bow.stage", "min": 2, "max": 3.5, "why": "두 번째 무기는 2~3 스테이지에 산다"},
+    {"metric": "economy.owned.staff.rate", "min": 0.8, "why": "세 번째 무기는 대부분 보스 전에 산다"},
+    {"metric": "economy.unspent_share", "max": 0.3, "why": "번 돈은 대부분 쓸 곳이 있다"},
+    {"metric": "usage.*", "min": 0.1, "why": "모든 무기가 실제로 쓰인다"}
+  ],
+  "allow": []
+}

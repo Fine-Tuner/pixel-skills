@@ -1,0 +1,12 @@
+The attached image is a sprite sheet template: a 3 x 2 grid of equal cells on a flat magenta (#FF00FF) background. Cell 1 (top-left) already holds a finished pixel art sprite. Keep cell 1 exactly as it is and draw one new sprite in each of these cells:
+- Cell 2 (row 1, column 2): an archer with a green hood, a longbow and a quiver. It is exactly as tall as the sprite in cell 1.
+- Cell 3 (row 1, column 3): a healer in a white robe holding a wooden staff. It is exactly as tall as the sprite in cell 1.
+- Cell 4 (row 2, column 1): a round blue slime monster with a happy face. It is about 43% as tall as the sprite in cell 1.
+- Cell 5 (row 2, column 2): This is the SAME character as cell 1, same clothes and colours, only the pose changes: walking, right foot forward touching the ground, left foot back. It is exactly as tall as the sprite in cell 1.
+- Cell 6 (row 2, column 3): This is the SAME character as cell 1, same clothes and colours, only the pose changes: walking, legs passing under the body, body one pixel higher. It is exactly as tall as the sprite in cell 1.
+
+Rules:
+- Follow cell 1 exactly: the same pixel size (every art pixel is one 6x6 square block, no smaller pixels, no smooth gradients, no anti-aliasing), the same dark outline, the same shading, the same amount of detail. The new sprites must look like they were drawn by the same artist for the same game.
+- One sprite per cell, centred, full body, side view facing right, feet on the same ground line as cell 1. Leave empty space around each sprite: nothing touches or crosses a cell edge.
+- The background stays flat magenta #FF00FF everywhere. No shadows, no floor, no glow, no text, no numbers, no borders, no extra objects.
+- Keep the image size and the grid layout of the template. Leave unused cells empty.

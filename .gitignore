@@ -1,0 +1,6 @@
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+# 이미지 생성 시험 프로젝트 (스킬 동작에 필요 없음)
+/live-test/
